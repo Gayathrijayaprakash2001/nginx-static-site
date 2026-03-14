@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fun Cat Page 🐱</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background-color: #ffeef2;
+}
+
+h1 {
+    color: #ff5c8a;
+}
+
+img {
+    width: 300px;
+    border-radius: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #ff5c8a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ff2f6d;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🐱 Cat Fun Zone</h1>
+
+<img id="catImage" src="https://cataas.com/cat" alt="Cute Cat">
+
+<p id="fact">Click the button to see a cat fact!</p>
+
+<button onclick="newCat()">Show New Cat</button>
+
+<script>
+
+const facts = [
+"Cats sleep for about 70% of their lives.",
+"A group of cats is called a clowder.",
+"Cats have over 20 muscles that control their ears.",
+"The oldest cat lived to be 38 years old.",
+"Cats can rotate their ears 180 degrees.",
+"A cat’s nose print is unique like a human fingerprint."
+];
+
+function newCat() {
+
+    // change cat image
+    document.getElementById("catImage").src = "https://cataas.com/cat?" + new Date().getTime();
+
+    // random fact
+    let randomFact = facts[Math.floor(Math.random() * facts.length)];
+    document.getElementById("fact").innerText = randomFact;
+
+}
+
+</script>
+
+</body>
+</html>
